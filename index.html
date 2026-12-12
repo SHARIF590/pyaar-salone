@@ -87,7 +87,9 @@
       .hero{position:relative;background:var(--black);color:#fff;border-bottom:1px solid #1c1c1c;min-height:calc(100vh - 85px);min-height:calc(100svh - 85px);display:flex;align-items:center;overflow:hidden}
       .hero-bg{position:absolute;inset:0;margin:0}
       .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
-      .hero-shade{position:absolute;inset:0;background:rgba(8,8,8,.62)}
+      /* Directional scrim: dark behind the copy on the left, light on the
+         right so the parlour interior itself stays clearly visible. */
+      .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.84) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,.18) 78%,rgba(5,5,5,.3) 100%)}
       .hero-inner{position:relative;z-index:1;width:100%;padding-top:64px;padding-bottom:104px}
       .hero-copy{text-align:left;max-width:640px}
       .hero-fact{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold-soft);margin:0}
@@ -103,16 +105,37 @@
       .hero-meta span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#cfcfcf;font-weight:700;display:block;margin-top:5px}
       .hero-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;color:var(--gold-soft);transition:border-color .2s,color .2s}
       .hero-scroll:hover{border-color:var(--gold);color:var(--gold)}
-      /* Mobile / tablet portrait: the cover photo is wide (1557×688), so as a
-         fullscreen background it lost both sides. Show it whole at its own
-         shape on top, copy below on black — nothing cropped. */
+      /* Mobile / tablet portrait: same fullscreen landing as desktop — the
+         parlour photo fills the whole first screen as the background
+         (tall crop centred on the arched mirrors and chairs, 62% across
+         the wide cover), copy overlaid at the bottom over a scrim that is
+         light at the top so the interior shows, dark at the bottom so the
+         headline, button and stats stay readable in the first screen. */
       @media (max-width:1020px){
-        .hero{min-height:0;display:block}
-        .hero-bg{position:relative;inset:auto}
-        .hero-bg img{height:auto;aspect-ratio:1557/688}
-        .hero-shade{display:none}
-        .hero-inner{padding-top:36px;padding-bottom:44px}
+        .hero{padding:0;min-height:calc(100vh - 85px);min-height:calc(100svh - 85px);display:flex;align-items:flex-end}
+        .hero-bg{position:absolute;inset:0}
+        .hero-bg img{height:100%;aspect-ratio:auto;object-position:62% center}
+        .hero-shade{display:block;background:linear-gradient(180deg,rgba(5,5,5,.24) 0%,rgba(5,5,5,.34) 30%,rgba(5,5,5,.74) 56%,rgba(5,5,5,.93) 100%)}
+        .hero-inner{padding-top:56px;padding-bottom:28px}
+        .hero-copy{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+        .hero-fact{font-size:12.5px;line-height:1.55}
+        .hero h1{font-size:clamp(34px,9.6vw,46px);margin-top:10px}
+        .hero p.lead{font-size:15px;line-height:1.6;margin:14px 0 20px}
+        .hero-ctas{gap:12px}
+        .hero .btn{padding:14px 20px}
+        .hero .text-link{font-size:13.5px;padding:14px 2px}
+        .hero-meta{margin-top:22px;padding:14px 0}
+        .hero-meta>div+div{padding-left:12px}
+        .hero-meta b{font-size:21px}
+        .hero-meta span{font-size:10px}
         .hero-scroll{display:none}
+      }
+      /* Short phones: tighten so the stats still land in the first screen */
+      @media (max-width:1020px) and (max-height:700px){
+        .hero-inner{padding-top:36px;padding-bottom:20px}
+        .hero h1{font-size:32px}
+        .hero p.lead{font-size:14.5px;margin:10px 0 16px}
+        .hero-meta{margin-top:16px;padding:12px 0}
       }
 
       /* ---------- About — one tall work photo leads, haircut photo + flat black tile beside it.
