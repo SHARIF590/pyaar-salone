@@ -115,20 +115,30 @@
         .hero-scroll{display:none}
       }
 
-      /* ---------- About — one tall work photo leads, haircut photo + flat black tile beside it ---------- */
+      /* ---------- About — one tall work photo leads, haircut photo + flat black tile beside it.
+         The collage keeps this exact two-column arrangement at every width,
+         mobile included: the whole block is locked to the desktop proportions
+         (aspect-ratio) and the tile type/padding scale with the collage width
+         (cqw), so on a phone it reads as the desktop collage scaled down —
+         never stacked, never with oversized card text pushing it out of shape. ---------- */
       .about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
-      .about-visual{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:stretch}
+      .about-visual{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:stretch;aspect-ratio:548/554;container-type:inline-size}
       .about-visual figure{margin:0;overflow:hidden;background:#111}
       .about-visual img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
       .about-visual figure:hover img{transform:scale(1.02)}
       .about-visual .main img{aspect-ratio:604/1062}
-      .about-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+      .about-side{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
       .about-side figure{flex:none}
       .about-side img{aspect-ratio:800/1067}
-      .about-tile{flex:1;background:var(--black);color:#fff;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px}
-      .about-tile b{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:800;color:var(--gold);line-height:1.05}
-      .about-tile span{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#e8e8e8}
-      .about-tile p{font-size:13px;color:#a9a9a9;line-height:1.55}
+      .about-tile{flex:1;min-height:0;background:var(--black);color:#fff;padding:18px 16px;padding:clamp(12px,3.3cqw,18px) clamp(10px,2.9cqw,16px);display:flex;flex-direction:column;justify-content:center;gap:5px}
+      .about-tile b{font-family:var(--serif);font-size:32px;font-size:clamp(19px,5.9cqw,32px);font-weight:800;color:var(--gold);line-height:1.05;white-space:nowrap}
+      .about-tile span{font-size:11px;font-size:clamp(8.5px,2cqw,11px);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e8e8e8;white-space:nowrap}
+      .about-tile p{font-size:13px;font-size:clamp(10.5px,2.4cqw,13px);color:#a9a9a9;line-height:1.55}
+      /* Phone width: same collage, tighter gutters like the scaled desktop block */
+      @media (max-width:640px){
+        .about-visual{gap:10px}
+        .about-side{gap:10px}
+      }
       @media (prefers-reduced-motion: reduce){.about-visual img{transition:none}.about-visual figure:hover img{transform:none}}
       .about-copy p.body{color:#3d3d3d;margin:18px 0 8px;font-size:16px}
       .about-copy p.body.bn{color:#3d3d3d;font-size:17px}
